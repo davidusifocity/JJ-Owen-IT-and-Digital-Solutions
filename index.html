@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JJ Owen | IT and Digital Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700&family=Lato:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --oxblood: #722F37;
+            --oxblood-light: #8B3A44;
+            --charcoal: #1a1a1a;
+            --charcoal-soft: #2d2d2d;
+            --slate: #4a4a4a;
+            --warm-gray: #8a8a8a;
+            --light-gray: #f7f6f4;
+            --off-white: #fdfcfb;
+            --white: #ffffff;
+            --border: rgba(0,0,0,0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--charcoal);
+            line-height: 1.6;
+            background: var(--off-white);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Exo', sans-serif;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1.25rem 3rem;
+            background: rgba(253, 252, 251, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Exo', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--charcoal);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--slate);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--charcoal);
+        }
+
+        .nav-cta {
+            background: var(--charcoal);
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-cta:hover {
+            background: var(--oxblood);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding-top: 5rem;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem 3rem 4rem 3rem;
+            max-width: 700px;
+            margin-left: auto;
+        }
+
+        .hero-label {
+            display: inline-block;
+            font-family: 'Exo', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--oxblood);
+            margin-bottom: 1.25rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.75rem, 5vw, 3.75rem);
+            line-height: 1.15;
+            color: var(--charcoal);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 .highlight {
+            color: var(--oxblood);
+        }
+
+        .hero-sub {
+            font-size: 1.25rem;
+            color: var(--slate);
+            max-width: 500px;
+            line-height: 1.7;
+            margin-bottom: 2.25rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .hero-image {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--oxblood);
+            color: var(--white);
+            padding: 1rem 1.75rem;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--oxblood-light);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--charcoal);
+            padding: 1rem 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            color: var(--oxblood);
+        }
+
+        .btn-secondary svg {
+            transition: transform 0.2s ease;
+        }
+
+        .btn-secondary:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* Problems Section */
+        .problems {
+            padding: 5rem 3rem;
+            background: var(--white);
+            border-top: 1px solid var(--border);
+        }
+
+        .problems-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-family: 'Exo', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--warm-gray);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            color: var(--charcoal);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            font-size: 1.125rem;
+            color: var(--slate);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .problem-card {
+            background: var(--white);
+            padding: 2rem 1.75rem;
+            transition: background 0.2s ease;
+        }
+
+        .problem-card:hover {
+            background: var(--light-gray);
+        }
+
+        .problem-icon {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 1.25rem;
+            color: var(--oxblood);
+        }
+
+        .problem-card h3 {
+            font-size: 1.1rem;
+            color: var(--charcoal);
+            margin-bottom: 0.625rem;
+        }
+
+        .problem-card p {
+            font-size: 1rem;
+            color: var(--slate);
+            line-height: 1.6;
+        }
+
+        /* Solutions Section */
+        .solutions {
+            padding: 5rem 3rem;
+            background: var(--light-gray);
+        }
+
+        .solutions-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .solutions-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .solutions-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .solutions-header {
+            margin-bottom: 0.5rem;
+        }
+
+        .solutions-header h2 {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            color: var(--charcoal);
+            margin-bottom: 0.5rem;
+        }
+
+        .solutions-header p {
+            font-size: 1.125rem;
+            color: var(--slate);
+        }
+
+        .solution-item {
+            display: grid;
+            grid-template-columns: 36px 1fr;
+            gap: 1rem;
+            padding: 1.125rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .solution-item:last-child {
+            border-bottom: none;
+        }
+
+        .solution-number {
+            font-family: 'Exo', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--oxblood);
+            padding-top: 0.125rem;
+        }
+
+        .solution-item h3 {
+            font-size: 1.125rem;
+            color: var(--charcoal);
+            margin-bottom: 0.375rem;
+        }
+
+        .solution-item p {
+            font-size: 1rem;
+            color: var(--slate);
+            line-height: 1.6;
+        }
+
+        /* Flagship Offer */
+        .flagship {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 2.5rem;
+        }
+
+        .flagship-label {
+            display: inline-block;
+            font-family: 'Exo', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--oxblood);
+            margin-bottom: 1rem;
+        }
+
+        .flagship h3 {
+            font-size: 1.5rem;
+            color: var(--charcoal);
+            margin-bottom: 1rem;
+        }
+
+        .flagship p {
+            font-size: 1rem;
+            color: var(--slate);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .flagship-list {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .flagship-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 0;
+            font-size: 1rem;
+            color: var(--charcoal);
+        }
+
+        .flagship-list .check {
+            width: 18px;
+            height: 18px;
+            color: var(--oxblood);
+            flex-shrink: 0;
+        }
+
+        /* Audience Section */
+        .audience {
+            padding: 5rem 3rem;
+            background: var(--white);
+            border-top: 1px solid var(--border);
+        }
+
+        .audience-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .audience-content h2 {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            color: var(--charcoal);
+            margin-bottom: 1.5rem;
+        }
+
+        .audience-list {
+            list-style: none;
+        }
+
+        .audience-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.875rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 1.05rem;
+            color: var(--charcoal);
+        }
+
+        .audience-list li:last-child {
+            border-bottom: none;
+        }
+
+        .check-mark {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            color: var(--oxblood);
+            margin-top: 3px;
+        }
+
+        .process-visual {
+            background: var(--light-gray);
+            border-radius: 10px;
+            padding: 2.25rem;
+        }
+
+        .process-label {
+            font-family: 'Exo', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--warm-gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .process-steps {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .process-step {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            padding: 1.125rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .process-step:last-child {
+            border-bottom: none;
+        }
+
+        .step-number {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--charcoal);
+            color: var(--white);
+            border-radius: 50%;
+            font-family: 'Exo', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .step-content h4 {
+            font-size: 1.05rem;
+            color: var(--charcoal);
+            margin-bottom: 0.25rem;
+        }
+
+        .step-content p {
+            font-size: 0.95rem;
+            color: var(--slate);
+        }
+
+        /* CTA Section - Light */
+        .cta {
+            padding: 5rem 3rem;
+            background: var(--light-gray);
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .cta-container {
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            color: var(--charcoal);
+            margin-bottom: 0.875rem;
+        }
+
+        .cta p {
+            font-size: 1.125rem;
+            color: var(--slate);
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .btn-cta-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: transparent;
+            color: var(--charcoal);
+            padding: 1rem 1.75rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-cta-secondary:hover {
+            border-color: var(--charcoal);
+            background: var(--white);
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 3rem 2rem;
+            background: var(--charcoal);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .footer-brand {
+            padding-right: 2rem;
+        }
+
+        .footer-logo {
+            font-family: 'Exo', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .footer-tagline {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .footer-contact-info a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        .footer-contact-info a:hover {
+            color: var(--white);
+        }
+
+        .footer-column h4 {
+            font-family: 'Exo', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--white);
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-column a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.2s ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-copy {
+            color: rgba(255,255,255,0.4);
+            font-size: 0.9rem;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-legal a {
+            color: rgba(255,255,255,0.4);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s ease;
+        }
+
+        .footer-legal a:hover {
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            nav {
+                padding: 1rem 2rem;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content {
+                max-width: none;
+                margin: 0;
+                padding: 6rem 2rem 3rem;
+            }
+
+            .hero-image {
+                height: 50vh;
+            }
+
+            .problems, .solutions, .audience, .cta {
+                padding: 4rem 2rem;
+            }
+
+            .problem-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .solutions-layout,
+            .audience-container {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 2.5rem;
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;
+                padding-right: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .problem-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">JJ Owen</a>
+            <ul class="nav-links">
+                <li><a href="#">Fix Your Operations</a></li>
+                <li><a href="#">What We Build</a></li>
+                <li><a href="#">Who It Is For</a></li>
+                <li><a href="#">How It Works</a></li>
+            </ul>
+            <a href="#" class="nav-cta">Get in Touch</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-label">IT and Digital Solutions</span>
+            <h1>Your service delivery is <span class="highlight">broken.</span> We can fix it.</h1>
+            <p class="hero-sub">We build digital systems for teams who have outgrown spreadsheets, email chains, and manual workarounds.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn-primary">
+                    Book a Discovery Call
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+                <a href="#" class="btn-secondary">
+                    See How We Help
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1200&q=80" alt="Team collaborating on digital solutions">
+        </div>
+    </section>
+
+    <section class="problems">
+        <div class="problems-container">
+            <div class="section-header">
+                <span class="section-label">Sound Familiar?</span>
+                <h2>Operations feel messy?</h2>
+                <p>You are not alone. These are the problems we solve.</p>
+            </div>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <svg class="problem-icon" viewBox="0 0 40 40" fill="none">
+                        <rect x="4" y="9" width="32" height="22" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M4 15h32" stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="32" cy="5" r="4" fill="currentColor"/>
+                    </svg>
+                    <h3>Customers Chasing for Updates</h3>
+                    <p>Nobody can see job status without asking. Clients email. Trust erodes.</p>
+                </div>
+                <div class="problem-card">
+                    <svg class="problem-icon" viewBox="0 0 40 40" fill="none">
+                        <rect x="4" y="4" width="32" height="32" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M4 13h32M4 22h32M4 31h32M16 4v32" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                    <h3>Work Stuck in Spreadsheets</h3>
+                    <p>Critical information in files only one person understands.</p>
+                </div>
+                <div class="problem-card">
+                    <svg class="problem-icon" viewBox="0 0 40 40" fill="none">
+                        <circle cx="11" cy="20" r="6" stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="29" cy="11" r="6" stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="29" cy="29" r="6" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M17 18l6-5M17 22l6 5" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>
+                    </svg>
+                    <h3>Too Many Tools, Not Connected</h3>
+                    <p>Five apps that do not talk to each other. Data copied, pasted, lost.</p>
+                </div>
+                <div class="problem-card">
+                    <svg class="problem-icon" viewBox="0 0 40 40" fill="none">
+                        <rect x="4" y="13" width="32" height="20" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M11 24h7M11 29h12" stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="30" cy="8" r="5" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M30 13v5" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>
+                    </svg>
+                    <h3>No Clear Visibility</h3>
+                    <p>Managers cannot see what is happening without interrupting the team.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="solutions">
+        <div class="solutions-container">
+            <div class="solutions-layout">
+                <div class="solutions-content">
+                    <div class="solutions-header">
+                        <span class="section-label">What We Build</span>
+                        <h2>Practical systems for your team</h2>
+                        <p>We replace fragmented operations with purpose-built tools.</p>
+                    </div>
+                    <div class="solution-item">
+                        <span class="solution-number">01</span>
+                        <div>
+                            <h3>Operational Systems</h3>
+                            <p>The central place where work gets tracked, assigned, and completed.</p>
+                        </div>
+                    </div>
+                    <div class="solution-item">
+                        <span class="solution-number">02</span>
+                        <div>
+                            <h3>Customer Portals</h3>
+                            <p>Give clients visibility into their work. They see status without chasing.</p>
+                        </div>
+                    </div>
+                    <div class="solution-item">
+                        <span class="solution-number">03</span>
+                        <div>
+                            <h3>Automated Workflows</h3>
+                            <p>Work moves between stages without manual nudging. Nothing falls through.</p>
+                        </div>
+                    </div>
+                    <div class="solution-item">
+                        <span class="solution-number">04</span>
+                        <div>
+                            <h3>Visibility Dashboards</h3>
+                            <p>Managers see progress without asking. Problems surface before they escalate.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flagship">
+                    <span class="flagship-label">Our Flagship Offer</span>
+                    <h3>Service Delivery Recovery</h3>
+                    <p>A structured engagement to stabilise and systematise broken service operations. We start with a diagnostic, then design and build the systems to make it work.</p>
+                    <ul class="flagship-list">
+                        <li>
+                            <svg class="check" viewBox="0 0 18 18" fill="none">
+                                <path d="M3 9l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Stabilise service delivery
+                        </li>
+                        <li>
+                            <svg class="check" viewBox="0 0 18 18" fill="none">
+                                <path d="M3 9l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Reduce operational risk
+                        </li>
+                        <li>
+                            <svg class="check" viewBox="0 0 18 18" fill="none">
+                                <path d="M3 9l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Create visibility for teams and customers
+                        </li>
+                        <li>
+                            <svg class="check" viewBox="0 0 18 18" fill="none">
+                                <path d="M3 9l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            8 to 16 weeks from diagnostic to go-live
+                        </li>
+                    </ul>
+                    <a href="#" class="btn-primary">
+                        Discuss Service Delivery Recovery
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="audience">
+        <div class="audience-container">
+            <div class="audience-content">
+                <h2>Built for service teams like yours</h2>
+                <ul class="audience-list">
+                    <li>
+                        <svg class="check-mark" viewBox="0 0 20 20" fill="none">
+                            <path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Service-based businesses: agencies, consultancies, field service
+                    </li>
+                    <li>
+                        <svg class="check-mark" viewBox="0 0 20 20" fill="none">
+                            <path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        SMEs and growing teams: 5 to 50 people, scaling fast
+                    </li>
+                    <li>
+                        <svg class="check-mark" viewBox="0 0 20 20" fill="none">
+                            <path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Digital-first businesses: online front-end, manual back-office
+                    </li>
+                    <li>
+                        <svg class="check-mark" viewBox="0 0 20 20" fill="none">
+                            <path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Internal teams and departments: service desks, admin functions
+                    </li>
+                </ul>
+            </div>
+            <div class="process-visual">
+                <span class="process-label">How We Work</span>
+                <div class="process-steps">
+                    <div class="process-step">
+                        <span class="step-number">1</span>
+                        <div class="step-content">
+                            <h4>Understand</h4>
+                            <p>Map how work flows and where it breaks</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <span class="step-number">2</span>
+                        <div class="step-content">
+                            <h4>Design</h4>
+                            <p>Define a better way of working</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <span class="step-number">3</span>
+                        <div class="step-content">
+                            <h4>Build</h4>
+                            <p>Develop the systems that make it real</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <span class="step-number">4</span>
+                        <div class="step-content">
+                            <h4>Support</h4>
+                            <p>Help your team adopt the new way</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="cta-container">
+            <h2>Ready to fix how your business operates?</h2>
+            <p>Book a discovery call to talk through your situation. No commitment, just a conversation about your problem.</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn-primary">
+                    Book a Discovery Call
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+                <a href="#" class="btn-cta-secondary">Send Us Your Problem</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="footer-logo">JJ Owen</a>
+                <p class="footer-tagline">IT and Digital Solutions that fix how your business operates. We help growing teams replace broken service delivery with practical digital systems.</p>
+                <div class="footer-contact-info">
+                    <a href="mailto:hello@jjowen.com">hello@jjowen.com</a>
+                    <a href="tel:+441onal234567">+44 (0) 123 456 7890</a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Fix Your Operations</a></li>
+                    <li><a href="#">What We Build</a></li>
+                    <li><a href="#">Who It Is For</a></li>
+                    <li><a href="#">How It Works</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Case Studies</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="#">Get in Touch</a></li>
+                    <li><a href="#">Book a Call</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                    <li><a href="#">Twitter</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span class="footer-copy">2026 JJ Owen Limited. All rights reserved.</span>
+            <div class="footer-legal">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Settings</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
